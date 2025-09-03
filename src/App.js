@@ -1,25 +1,23 @@
-import logo from './logo.svg';
+import {BrowserRouter,Route,Routes} from 'react-router-dom'
+
 import './App.css';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+import CustomerListPage from './components/CustomerList/CustomerList';
+import CustomerForm from './components/CustomerForm/CustomerForm';
+import AddressForm from './components/AdressForm/address.form';
+import CustomerDetails from './components/CustomerDetails/CustomerDetailsPage';
+
+const App = () => {
+  return(
+   <BrowserRouter>
+   <Routes>
+    <Route path="/form" element={<CustomerForm/>}/>
+    <Route path="/customers/:id" element={<CustomerDetails/>}/>
+    <Route path='/customers' element={<CustomerListPage/>}/>
+    <Route path='/form2' element={<AddressForm/>}/>
+   </Routes>
+   </BrowserRouter>
+  )
 }
 
 export default App;
